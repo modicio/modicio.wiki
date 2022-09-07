@@ -15,7 +15,7 @@ Examples taken from car-example of the example-models wiki show the DSL format o
 
 ### Framework Usecase
 
-codi-native handles ConcreteValue specifications exactly like handling Rules. ConcreteValue also extends Rule. For a full technical interface, check the reference documentation linked in [HOME](https://github.com/modicio/codi-native/wiki).
+codi-native handles ConcreteValue specifications exactly like handling Rules. ConcreteValue also extends Rule. For a full technical interface, check the reference documentation linked in [HOME](https://github.com/modicio/modicio/wiki).
 
 ```scala
 val isFinal = "true"
@@ -36,4 +36,4 @@ Deletion of ConcreteValues works via the same method as deleting Rules.
 
 ### Singleton Instances
 
-If a Fragment has no remaining degrees of freedom because every type-rule is fulfilled by ConcreteValues, a Singleton-Instance can be derived. See [the respective wiki page](https://github.com/modicio/codi-native/wiki/Singleton-Instances) for more information.
+If a Fragment has no remaining degrees of freedom because every type-rule is fulfilled by ConcreteValues, a Singleton-Instance can be derived. See [the respective wiki page](https://github.com/modicio/modicio/wiki/Singleton-Instances) for more information.
