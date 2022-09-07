@@ -1,24 +1,24 @@
 ## General Notes
 
-> 📦 codi-native is developed in Scala and used as a direct JAR dependecy by other projects. The future roadmap is to make codi-native available as an SBT maven package. The compiled JAR is not explicetly tested with any Java environment, but usage may be possible.
+> 📦 modicio is developed in Scala and used as a direct JAR dependecy by other projects. The future roadmap is to make modicio available as an SBT maven package. The compiled JAR is not explicetly tested with any Java environment, but usage may be possible.
 
-> 🚀 A further goal is to release codi-native in parallel as a direct port in other languages such as Java, Python and C#. If you are interested in creating such a port, feel free to contact the modicio team by creating an issue and we are going to provide support and repository access.
+> 🚀 A further goal is to release modicio in parallel as a direct port in other languages such as Java, Python and C#. If you are interested in creating such a port, feel free to contact the modicio team by creating an issue and we are going to provide support and repository access.
 
 
 
 ## Using codi-native in your Project
 
-As of right now, codi-native can only be build from sources. 
+As of right now, modicio can only be build from sources. 
 
-**Directly use the compiled dist package** by going to the CI log of the repository [here](https://github.com/modicio/codi-native/actions). On this page, click on the top-most successful CI run. The ``dist`` package is provided as an artifact that can be downloaded as ZIP. The unpacked archive contains the current codi-native build as a JAR that can be used directly. Alternatively, the compiled .class files are available as well.
+**Directly use the compiled dist package** by going to the CI log of the repository [here](https://github.com/modicio/modicio/actions). On this page, click on the top-most successful CI run. The ``dist`` package is provided as an artifact that can be downloaded as ZIP. The unpacked archive contains the current modicio build as a JAR that can be used directly. Alternatively, the compiled .class files are available as well.
 
-**Compile codi-native yourself** by cloning this repository. You need SBT (Scala build system) and a recent JDK (we recommend OpenJDK 14+) installed and working on your system. In the toplevel directory where the build.sbt and README is located, execute ``sbt package``. Afterwards the build artifacts and the compiled JAR is located in the generated ``target/`` folder.
+**Compile modicio yourself** by cloning this repository. You need SBT (Scala build system) and a recent JDK (we recommend OpenJDK 14+) installed and working on your system. In the toplevel directory where the build.sbt and README is located, execute ``sbt package``. Afterwards the build artifacts and the compiled JAR is located in the generated ``target/`` folder.
 
 ## Basic Setup
 
-**Most of the following functionality is documented as part of the [codi-native core package documentation](https://modicio.github.io/codi-native-docs/codi/core/index.html)**.
+**Most of the following functionality is documented as part of the [modicio package documentation](https://modicio.github.io/modicio-docs/)**
 
-Before codi-native workflows can be used, certain objects need to be initialised and prepared. In this context, the ``Registry`` plays the most central role because it represents a codi-native workspace. If ``SimpleMapRegistry`` is used (no true persistance) only one registry object must exist per workspace. It is recommended to store the setup state in a Singleton or static context to make it available during workflow execution.
+Before modicio workflows can be used, certain objects need to be initialised and prepared. In this context, the ``Registry`` plays the most central role because it represents a modicio workspace. If ``SimpleMapRegistry`` is used (no true persistance) only one registry object must exist per workspace. It is recommended to store the setup state in a Singleton or static context to make it available during workflow execution.
 
 ```scala
 //Here we use the default framework placeholder-verifiers which let everything pass
@@ -44,7 +44,7 @@ typeFactory.setRegistry(registry)
 instanceFactory.setRegistry(registry)
 ```
 
-After the above setup, the model and instance store are empty (At least if no persistence-enabled Registry extension is used). In some cases, an intial model should be loaded on system start to leverage the modelling workload at runtime. The code below shows how such an initial model is loaded from a file. Some examples for initial model definitions are provided in our [example collection](https://github.com/modicio/codi-native/wiki/Example-Models).
+After the above setup, the model and instance store are empty (At least if no persistence-enabled Registry extension is used). In some cases, an intial model should be loaded on system start to leverage the modelling workload at runtime. The code below shows how such an initial model is loaded from a file. Some examples for initial model definitions are provided in our [example collection](https://github.com/modicio/modicio/wiki/Example-Models).
 
 Note that his is an async operation. While you execute this function, no other model modifications must take place.
 
@@ -72,20 +72,20 @@ def applyInitialModel(/*any arguments*/): Future[Unit] = {
 }
 ```
 
-The last part of the code snippet is a for-comprehension, which basically executes a block of async operations in linear order. One operation is to extend the registry whith the provided input model. However, this becomes a bit difficult if BaseModels are used. The snipped below shows a BaseModel initialisation which could also be added in the for block. Here, it must be taken care theat the order is correct. If the loaded model requires a certain BaseModel to exist, it must be loaded before. If for some reason (absolutely not recommended) a BaseModel is dependend on an initial dynamic model, the order must be changed.
+The last part of the code snippet is a for-comprehension, which basically executes a block of async operations in linear order. One operation is to extend the registry whith the provided input model. However, this becomes a bit difficult if BaseModels are used. The snipped below shows a BaseModel initialisation which could also be added in the for block. Here, it must be taken care that the order is correct. If the loaded model requires a certain BaseModel to exist, it must be loaded before. If for some reason (absolutely not recommended) a BaseModel is dependend on an initial dynamic model, the order must be changed.
 
 ```scala
 //(*1) Add a BaseModel as part of the initial setup
 _ <- new NamedElement().setup(registry, definitionVerifier)
 ```
 
-To understand the usage of BaseModels, please check the BaseModel class documentation in the ScalaDoc (referenced in the repository readme), the BaseModel wiki [here](https://github.com/modicio/codi-native/wiki/BaseModel-Extensions) or check the [codi-insights](https://github.com/modicio/codi-insights) project. There, an extended setup is performed in [RegistryProvider.scala](https://github.com/modicio/codi-insights/blob/main/app/env/RegistryProvider.scala).
+To understand the usage of BaseModels, please check the BaseModel class documentation in the ScalaDoc (referenced in the repository readme), the BaseModel wiki [here](https://github.com/modicio/modicio/wiki/BaseModel-Extensions) or check the [codi-insights](https://github.com/modicio/codi-insights) project. There, an extended setup is performed in [RegistryProvider.scala](https://github.com/modicio/codi-insights/blob/main/app/env/RegistryProvider.scala).
 
 ## Usecases by Example
 
 > 💡 Note that most of the following calls are returning a Future. This means they are processed asynchronically. You must await the Future in your respective context or chain calls to the returning future. See the codi-insights example project for those code-snippets in context.
 
-**Most of the following functionality is documented as part of the [codi-native core package documentation](https://modicio.github.io/codi-native-docs/codi/core/index.html)**.
+**Most of the following functionality is documented as part of the [codi-native core package documentation](https://modicio.github.io/modicio-docs/)**.
 
 The usage of **ConcreteValues** and **Singleton-Instances** are documented on their separate respective wiki page.
 
@@ -224,7 +224,7 @@ However, the client could manage an index table with instanceIds in their custom
 
 #### Instance Operations
 
-A detailled documentation of all Instance operations can be found [here](https://modicio.github.io/codi-native-docs/codi/core/DeepInstance.html). Note that you can click on the method-cards in the ui-viewer.
+A detailled documentation of all Instance operations can be found [here](https://modicio.github.io/modicio-docs/modicio/codi/DeepInstance.html). Note that you can click on the method-cards in the ui-viewer.
 
 #### Edit Instance Attributes
 
