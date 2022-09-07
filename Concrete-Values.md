@@ -36,4 +36,4 @@ Deletion of ConcreteValues works via the same method as deleting Rules.
 
 ### Singleton Instances
 
-If a Fragment has no remaining degrees of freedom because every type-rule is fulfilled by ConcreteValues, a Singleton-Instance can be derived. See [the respective wiki page](https://github.com/modicio/modicio/wiki/Singleton-Instances) for more information.
+If a Fragment has no remaining degrees of freedom because every type-rule is fulfilled by ConcreteValues, a Singleton-Instance can be derived. See [the respective wiki page](https://github.com/modicio/modicio/wiki/Singleton-Instance) for more information.
