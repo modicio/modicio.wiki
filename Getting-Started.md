@@ -2,7 +2,7 @@
 
 > 📦 modicio is developed in Scala and used as a direct JAR dependecy by other projects. The future roadmap is to make modicio available as an SBT maven package. The compiled JAR is not explicetly tested with any Java environment, but usage may be possible.
 
-> 🚀 A further goal is to release modicio in parallel as a direct port in other languages such as Java, Python and C#. If you are interested in creating such a port, feel free to contact the modicio team by creating an issue and we are going to provide support and repository access.
+> 🚀 A further goal is to release modicio in parallel as a direct port in other languages such as Python and C#. **An experimental Java port is available!** If you are interested in creating such a port, feel free to contact the modicio team by creating an issue and we are going to provide support and repository access.
 
 
 
@@ -13,6 +13,12 @@ As of right now, modicio can only be build from sources.
 **Directly use the compiled dist package** by going to the CI log of the repository [here](https://github.com/modicio/modicio/actions). On this page, click on the top-most successful CI run. The ``dist`` package is provided as an artifact that can be downloaded as ZIP. The unpacked archive contains the current modicio build as a JAR that can be used directly. Alternatively, the compiled .class files are available as well.
 
 **Compile modicio yourself** by cloning this repository. You need SBT (Scala build system) and a recent JDK (we recommend OpenJDK 14+) installed and working on your system. In the toplevel directory where the build.sbt and README is located, execute ``sbt package``. Afterwards the build artifacts and the compiled JAR is located in the generated ``target/`` folder.
+
+### Java Usage
+
+Modicio is maintained in Scala and we recommend Scala as target language for modicio based applications. However, we integrated Java support directly in our main framework repository. 
+
+By this, you can use modicio in Java nearly the same way as you would in Scala. To point out hints and differences, take a look at the dedicated [Java Integration]() page.
 
 ## Basic Setup
 
