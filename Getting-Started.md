@@ -14,11 +14,11 @@ As of right now, modicio can only be build from sources.
 
 **Compile modicio yourself** by cloning this repository. You need SBT (Scala build system) and a recent JDK (we recommend OpenJDK 14+) installed and working on your system. In the toplevel directory where the build.sbt and README is located, execute ``sbt package``. Afterwards the build artifacts and the compiled JAR is located in the generated ``target/`` folder.
 
-### Java Usage
+### Java Usage ☕ 
 
 Modicio is maintained in Scala and we recommend Scala as target language for modicio based applications. However, we integrated Java support directly in our main framework repository. 
 
-By this, you can use modicio in Java nearly the same way as you would in Scala. To point out hints and differences, take a look at the dedicated [Java Integration]() page.
+By this, you can use modicio in Java nearly the same way as you would in Scala. To point out hints and differences, take a look at the dedicated [Java Integration](https://github.com/modicio/modicio/wiki/Java-Integration) page.
 
 ## Basic Setup
 
