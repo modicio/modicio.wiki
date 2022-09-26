@@ -1,6 +1,19 @@
+## Usage
+
+Scala is to large parts compatible with Java, however, when it comes to sophisticated structures and usecases, there are still differences. Including the scala-sdk as a dependency to your Java project is a first step making it compile but not really interoperable to your Java code. Therefore, we included a full Java wrapper for all relevant modicio classes directly into the framework!
+
+In consequence, you can choose if you want to use the Scala class (as documented) or the corressponding Java wrapper class freely and interoperably.
+
+**For each Scala class such as ``TypeHandle`` there is a corresponding Java wrapper named ``TypeHandleJ``. The class ``TypeHandleJ`` forwards all methods of the ``TypeHandle``but adds a mapping with suffix "J" for each relevant method directly using Java types and return values.**
+
+
+Please not the we provide no separate JavaDoc for the lightweight Java wrappers. To get information, please use the [modicio package documentation](https://modicio.github.io/modicio-docs/) generated from the ScalaDoc. Because all namings are symmetric with suffix "J", there should be no hinderance.
+
 ## Project Setup
 
-## Compatability Layer
+The project setup for Java usage requires a build system to add the scala-sdk to the classpath, such as maven or gradle. **A gradle starter project is provided as a seperate repository [here](https://github.com/modicio/gradle-starter)**.
+
+## Example
 
 ```Java
         /*
