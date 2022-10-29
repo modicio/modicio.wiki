@@ -1,4 +1,4 @@
-Welcome to the modicio wiki!
+**Welcome to the modicio wiki!** 📖 
 
 > ⚡ The wiki and related documentation is under continous maintainance and extension.
 
