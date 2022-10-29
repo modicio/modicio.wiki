@@ -1,3 +1,5 @@
+> 🚑 Outdated, update comes soon.
+
 ## General Notes
 
 > 📦 modicio is developed in Scala and used as a direct JAR dependecy by other projects. The future roadmap is to make modicio available as an SBT maven package. The compiled JAR is not explicetly tested with any Java environment, but usage may be possible.
