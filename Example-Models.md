@@ -2,7 +2,7 @@
 
 💡 **Please note before using the following models!**
 
-In modicio, associations are modelled using association rules. An association rule has an id, a relation name, a target model class, a multiplicity and multiple variant slots. Please see the [modicio DSL](#) section for more information on that.
+In modicio, associations are modelled using association rules. An association rule has an id, a relation name, a target model class, a multiplicity and multiple variant slots. Please see the [modicio DSL](https://github.com/modicio/modicio/wiki/Modicio-DSL) section for more information on that.
 
 As mentioned there, the variant slot always refers to a variant timestamp. However, modicio allows non-timed input models which do not specify time identities. Instead, the time identity is assigned during first model load (possibly at first system start). If such a non-timed model is used, the model can not specify variant slots because no variant times are known yet. In this case, your programm logic or user must add the variant slots manually before using the model for the first time, otherwise, association rules are inactive.
 
