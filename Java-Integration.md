@@ -1,3 +1,5 @@
+> 🚑 Outdated, update comes soon.
+
 ## Usage
 
 Scala is to large parts compatible with Java, however, when it comes to sophisticated structures and usecases, there are still differences. Including the scala-sdk as a dependency to your Java project is a first step making it compile but not really interoperable to your Java code. Therefore, we included a full Java wrapper for all relevant modicio classes directly into the framework!
