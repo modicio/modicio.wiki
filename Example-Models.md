@@ -26,7 +26,7 @@ You can see this becase the association rule ends with a ":" indicating that the
 {
     "model": [
         {
-            "name": "Todo:#",
+            "name": "#:Todo",
             "template": false,
             "childOf": [],
             "associations": [],
@@ -38,7 +38,7 @@ You can see this becase the association rule ends with a ":" indicating that the
             "values": []
         },
         {
-            "name": "Project:#",
+            "name": "#:Project",
             "template": false,
             "childOf": [],
             "associations": [
@@ -61,7 +61,7 @@ You can see this becase the association rule ends with a ":" indicating that the
 {
     "model": [
         {
-            "name": "Todo:#",
+            "name": "#:Todo",
             "template": false,
             "timeDescriptor": {
                 "variantTime": 1667077496602,
@@ -81,7 +81,7 @@ You can see this becase the association rule ends with a ":" indicating that the
             "values": []
         },
         {
-            "name": "Project:#",
+            "name": "#:Project",
             "template": false,
             "timeDescriptor": {
                 "variantTime": 1667077496602,
@@ -112,7 +112,7 @@ You can see this becase the association rule ends with a ":" indicating that the
 {
     "model": [
         {
-            "name": "NamedElement:#",
+            "name": "#:NamedElement",
             "template": true,
             "childOf": [
                 "1577b250-c98e-4903-9e81-1edde05f8c52:#:ROOT"
@@ -122,7 +122,7 @@ You can see this becase the association rule ends with a ":" indicating that the
             "values": []
         },
         {
-            "name": "Todo:#",
+            "name": "#:Todo",
             "template": false,
             "childOf": [
                 "13f2dfa7-b35c-4532-aa96-491242ad4b04:#:ProjectItem"
@@ -135,7 +135,7 @@ You can see this becase the association rule ends with a ":" indicating that the
             "values": []
         },
         {
-            "name": "Project:#",
+            "name": "#:Project",
             "template": false,
             "childOf": [
                 "3f02a965-a952-475b-9198-5749aa15cb1c:#:NamedElement"
@@ -150,7 +150,7 @@ You can see this becase the association rule ends with a ":" indicating that the
             "values": []
         },
         {
-            "name": "ProjectItem:#",
+            "name": "#:ProjectItem",
             "template": true,
             "childOf": [
                 "dea77ee4-8669-41c6-80ae-6362e7d9dc29:#:NamedElement"
@@ -173,7 +173,7 @@ You can see this becase the association rule ends with a ":" indicating that the
 {
     "model": [
         {
-            "name": "NamedElement:#",
+            "name": "#:NamedElement",
             "template": true,
             "timeDescriptor": {
                 "variantTime": 1667077219155,
@@ -191,7 +191,7 @@ You can see this becase the association rule ends with a ":" indicating that the
             "values": []
         },
         {
-            "name": "Todo:#",
+            "name": "#:Todo",
             "template": false,
             "timeDescriptor": {
                 "variantTime": 1667077219155,
@@ -212,7 +212,7 @@ You can see this becase the association rule ends with a ":" indicating that the
             "values": []
         },
         {
-            "name": "Project:#",
+            "name": "#:Project",
             "template": false,
             "timeDescriptor": {
                 "variantTime": 1667077219155,
@@ -235,7 +235,7 @@ You can see this becase the association rule ends with a ":" indicating that the
             "values": []
         },
         {
-            "name": "ProjectItem:#",
+            "name": "#:ProjectItem",
             "template": true,
             "timeDescriptor": {
                 "variantTime": 1667077219155,
