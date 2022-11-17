@@ -1,6 +1,4 @@
-## Status of Testing
-
-### Rules
+## Rules
 
 | Test | Status |
 |---|---|
@@ -10,7 +8,7 @@
 | A Rule should be correctly evaluate a predefined id | working |
 | A Rule should be correctly using autoId if enabled | working |
 
-### Deep Instance
+## Deep Instance
 
 | Test | Status |
 |---|---|
@@ -23,7 +21,7 @@
 | A DeepInstance edit should not change the timeIdentity | working |
 | Incrementing the variant should not change timeIdentity of existing DeepInstances | working |
 
-### Model Modification
+## Model Modification
 
 | Test | Status |
 |---|---|
@@ -36,7 +34,7 @@
 | An AttributeRule should be correctly addable to a model | working |
 | An AttributeRule should be correctly removable from a model | working |
 
-### Native Input Transformer
+## Native Input Transformer
 
 | Test | Status |
 |---|---|
