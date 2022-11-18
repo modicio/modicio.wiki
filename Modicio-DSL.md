@@ -1,4 +1,4 @@
-# Modicio DSL
+# Modicio DSL / Metamodel Specification
 
 The modicio framework uses a JSON based DSL to serialise models and instance compartments using the same format. The DSL is not defined by a formal grammar yet but specified by the following textual description.
 
