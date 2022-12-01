@@ -15,7 +15,7 @@ Examples taken from car-example of the example-models wiki show the DSL format o
 
 ### Framework Usecase
 
-codi-native handles ConcreteValue specifications exactly like handling Rules. ConcreteValue also extends Rule. For a full technical interface, check the reference documentation linked in [HOME](https://github.com/modicio/modicio/wiki).
+modicio handles ConcreteValue specifications exactly like handling Rules. ConcreteValue also extends Rule. For a full technical interface, check the reference documentation linked in [HOME](https://github.com/modicio/modicio/wiki).
 
 ```scala
 val isFinal = "true"
