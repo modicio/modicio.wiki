@@ -8,7 +8,7 @@
 
 
 
-## Using codi-native in your Project
+## Using modicio in your Project
 
 As of right now, modicio can only be build from sources. 
 
@@ -87,13 +87,13 @@ The last part of the code snippet is a for-comprehension, which basically execut
 _ <- new NamedElement().setup(registry, definitionVerifier)
 ```
 
-To understand the usage of BaseModels, please check the BaseModel class documentation in the ScalaDoc (referenced in the repository readme), the BaseModel wiki [here](https://github.com/modicio/modicio/wiki/BaseModel-Extensions) or check the [codi-insights](https://github.com/modicio/codi-insights) project. There, an extended setup is performed in [RegistryProvider.scala](https://github.com/modicio/codi-insights/blob/main/app/env/RegistryProvider.scala).
+To understand the usage of BaseModels, please check the BaseModel class documentation in the ScalaDoc (referenced in the repository readme), the BaseModel wiki [here](https://github.com/modicio/modicio/wiki/BaseModel-Extensions) or check the [modicio-insights](https://github.com/modicio/modicio-insights) project. There, an extended setup is performed in [RegistryProvider.scala](https://github.com/modicio/modicio-insights/blob/main/app/env/RegistryProvider.scala).
 
 ## Usecases by Example
 
-> 💡 Note that most of the following calls are returning a Future. This means they are processed asynchronically. You must await the Future in your respective context or chain calls to the returning future. See the codi-insights example project for those code-snippets in context.
+> 💡 Note that most of the following calls are returning a Future. This means they are processed asynchronously. You must await the Future in your respective context or chain calls to the returning future. See the modicio-insights example project for those code-snippets in context.
 
-**Most of the following functionality is documented as part of the [codi-native core package documentation](https://modicio.github.io/modicio-docs/)**.
+**Most of the following functionality is documented as part of the [modicio core package documentation](https://modicio.github.io/modicio-docs/)**.
 
 The usage of **ConcreteValues** and **Singleton-Instances** are documented on their separate respective wiki page.
 
@@ -232,7 +232,7 @@ However, the client could manage an index table with instanceIds in their custom
 
 #### Instance Operations
 
-A detailled documentation of all Instance operations can be found [here](https://modicio.github.io/modicio-docs/modicio/codi/DeepInstance.html). Note that you can click on the method-cards in the ui-viewer.
+A detailed documentation of all Instance operations can be found [here](https://modicio.github.io/modicio-docs/modicio/codi/DeepInstance.html). Note that you can click on the method-cards in the ui-viewer.
 
 #### Edit Instance Attributes
 
