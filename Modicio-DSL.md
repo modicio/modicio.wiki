@@ -12,7 +12,9 @@ A model is defined by the root model block and the model itself contains an arra
 
 ```json
 {
-  "model": []
+  "model": [
+    "Class"
+  ]
 }
 ```
 
@@ -24,10 +26,18 @@ A model element of class type is defined by the following schema:
 {
   "name": "STRING",
   "template": "BOOLEAN",
-  "childOf": [],
-  "associations": [],
-  "attributes": [],
-  "values": []
+  "childOf": [
+    "Parent Relation Rule"
+  ],
+  "associations": [
+    "Association Relation Rule"
+  ],
+  "attributes": [
+    "Attribute Rule"
+  ],
+  "values": [
+    "Concrete Value Rule"
+  ]
 }
 ```
 
