@@ -6,7 +6,7 @@ If you have created a Fragment with no degrees of freedom, a singleton-instance 
 
 ### Degrees of Freedom
 
-The below DSL example shows a part of the car-example model:
+The below DSL example (simplified, no version/variant identifiers) shows a part of the car-example model:
 
 ```JSON
 {
