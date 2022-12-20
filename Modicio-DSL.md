@@ -69,4 +69,12 @@ is a string of the format ``id:relationName:target:multiplicity:slots``
    * where ``comparator``is ``= | > | <``
    * where ``variant``is the variantTime of the target
 
+#### Attribute Rule
+
+is a string of the format ``id:name:datatype:obligatory``
+* where ``id`` is the technical unique rule identifier and is ID or empty
+* where ``name`` is the name of the attribute and ID
+* where ``datatype`` is "STRING", "NUMBER" or "DATETIME"
+* where ``obligatory`` marks if the attribute must not be empty and is BOOLEAN
+
 ## Compartment DSL
