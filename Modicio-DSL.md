@@ -33,6 +33,7 @@ A model element of class type is defined by the following schema:
 {
   "name": "name",
   "template": "BOOLEAN",
+  "timeDescriptor": "Time Descriptor"
   "childOf": [
     "Parent Relation Rule"
   ],
@@ -85,5 +86,20 @@ is a string of the format ``id:type:descriptor(value:final)``
   * if "ATTRIBUTE": ``descriptor`` is the attribute name, ``value`` is the attribute value 
   * if "ASSOCIATION": ``descriptor`` is the relationName, ``value`` is the target instance of the format ``identity:name``
 * where final is BOOLEAN and marks if the value can be overwritten or not
+
+### Time Descriptor
+
+is an optional object describing the TimeIdentity of the model element. If empty, a new TimeIdentity will be generated based on the time the model is loaded by modicio for the first time.
+
+```json
+{
+  "variantTime": "variant time",
+  "runningTime": "running time",
+  "versionTime": "version time",
+  "variantId": "variant id",
+  "runningId": "running id",
+  "versionId": "version id"
+}
+```
 
 ## Compartment DSL
