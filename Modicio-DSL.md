@@ -77,4 +77,13 @@ is a string of the format ``id:name:datatype:obligatory``
 * where ``datatype`` is "STRING", "NUMBER" or "DATETIME"
 * where ``obligatory`` marks if the attribute must not be empty and is BOOLEAN
 
+#### Concrete Value Rule
+
+is a string of the format ``id:type:descriptor(value:final)``
+* where ``id`` is the technical unique rule identifier and is ID or empty
+* where ``type`` is "ATTRIBUTE" or "ASSOCIATION"
+  * if "ATTRIBUTE": ``descriptor`` is the attribute name, ``value`` is the attribute value 
+  * if "ASSOCIATION": ``descriptor`` is the relationName, ``value`` is the target instance of the format ``identity:name``
+* where final is BOOLEAN and marks if the value can be overwritten or not
+
 ## Compartment DSL
