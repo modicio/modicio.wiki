@@ -102,4 +102,9 @@ is an optional object describing the TimeIdentity of the model element. If empty
 }
 ```
 
+* where ``variantId`` is the unique identifier of the variant, typically a UUID
+* where ``runningId`` is the unique identifier of the running version, typically a UUID
+* where ``versionId`` is the unique identifier of the version, typically a UUID
+* where ``...Time`` are the timestamps (millis UTC) in INT of the time the variant/running/version was created
+
 ## Compartment DSL
