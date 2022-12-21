@@ -46,6 +46,9 @@ A model element of class type is defined by the following schema:
   "values": [
     "Concrete Value Rule"
   ]
+  "plugins": [
+    "Plugin"
+  ]
 }
 ```
 
@@ -106,6 +109,37 @@ is an optional object describing the TimeIdentity of the model element. If empty
 * where ``runningId`` is the unique identifier of the running version, typically a UUID
 * where ``versionId`` is the unique identifier of the version, typically a UUID
 * where ``...Time`` are the timestamps (millis UTC) in INT of the time the variant/running/version was created
+
+### Plugin
+
+> ⚡ Plugins are not yet supported by modicio 0.1.2 but are introduced as part of the planned *stable metamodel* release.
+
+Plugins are optional extensions of the model e.g. specifications of constraint sets or behavior. A plugin is defined as follows:
+
+```json
+{
+  "description": "STRING",
+  "resolver": "STRING",
+  "content": "STRING" 
+}
+```
+
+* where ``description`` describes the plugin type as ID
+* where ``resolver`` contains information how the ``content`` is processed
+* where ``content`` contains the plugin values as STRING.
+
+**Note that plugins are not processed by modicio itself but are just a facility to store additional ESI extensions depending on the domain specific usecase.**
+
+Example:
+
+```json
+{
+  "description": "constraint spec",
+  "resolver": "de.tud.EMF_DSL:v1.0",
+  "content": "this.name.length > 5" 
+}
+```
+
 
 ## Compartment DSL
 
