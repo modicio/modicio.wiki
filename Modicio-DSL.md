@@ -108,3 +108,96 @@ is an optional object describing the TimeIdentity of the model element. If empty
 * where ``...Time`` are the timestamps (millis UTC) in INT of the time the variant/running/version was created
 
 ## Compartment DSL
+
+A compartment or ESI consists of its model and instance data thus forming a clabject.
+
+```json
+{
+  "definition": {
+    "model": [
+      "Class"
+    ]
+  }
+  "configuration": [
+    "Instance Tuple"
+  ]
+}
+```
+
+The model part is defined as the Model DSL definition. The only difference are obligatory rule ids in the compartment case. Note the general definition of ESI where the compartment contains only certain parts of the model used for instance self-representation. Modicio uses an ESI coverage depth of 0.
+
+### Configuration
+
+The configuration part contains the **Instance Tuples** representing the deep instance data.
+
+#### Instance Tuple
+
+An instance tuple is an array with **fixed ordering** of the following structure:
+
+```json
+[
+  {
+    "instanceId": "STRING",
+    "instanceOf": "class name",
+    "identity": "compartment identity"
+  },
+  ["Concrete Parent Relation"],
+  ["Concrete Attribute"],
+  ["Concrete Association"]
+]
+```
+
+* where the first element is the instance description containing...
+  * ``instanceId`` as the unique identifier of the instance, typically a UUID
+  * ``instanceOf`` the ``name`` of the class this is the instance of
+  * ``identity`` the compartment identity, typically a UUID
+
+##### Concrete Parent Relation
+
+```json
+{
+  "id": "INT",
+  "instanceId": "instance id",
+  "parentInstanceId": "parent instance id"
+}
+```
+
+* where ``id`` is the technical unique identifier (🚑 removed in a future release)
+* where ``instanceId`` is the instanceId of the container instance
+* where ``parentInstanceId`` is the instanceId of the parent relation target (must be part of the ESI)  
+
+##### Concrete Attribute
+
+```json
+{
+  "id": "INT",
+  "instanceId": "instance id",
+  "key": "STRING",
+  "value": "STRING",
+  "isFinal": "BOOLEAN"
+}
+```
+
+* where ``id`` is the technical unique identifier (🚑 removed in a future release)
+* where ``instanceId`` is the instanceId of the container instance
+* where ``key``is the attribute ``name``
+* where ``value``is the user-assigned attribute value
+* where ``isFinal`` specifies if this is a mutable of final field
+
+
+##### Concrete Association
+
+```json
+{
+  "id": "INT",
+  "byRelation": "STRING"
+  "instanceId": "instance id",
+  "targetInstanceId": "target instance id",
+  "isFinal": "BOOLEAN"
+}
+```
+* where ``id`` is the technical unique identifier (🚑 removed in a future release)
+* where ``byRelation`` is the ``relationName`` specified by the corresponding rule
+* where ``instanceId`` is the instanceId of the container instance
+* where ``targetInstanceId`` is the ``instanceId`` of the root element of the target ESI
+* where ``isFinal`` specifies if this is a mutable of final association value
