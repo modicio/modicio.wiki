@@ -45,7 +45,10 @@ A model element of class type is defined by the following schema:
   ],
   "values": [
     "Concrete Value Rule"
-  ]
+  ],
+  "compositions": [
+    "Composition"
+  ],
   "plugins": [
     "Plugin"
   ]
@@ -140,6 +143,23 @@ Example:
 }
 ```
 
+### Compositions
+
+> ⚡ Plugins are not yet supported by modicio 0.1.2 but are introduced as part of the planned *stable metamodel* release.
+
+Compositions are optional extensions of the model. They specify composite associations which are direct members of the class.
+Each composition contains a class itself and specifies a multiplicity and scoping machanism as explained in the following.
+
+```json
+{
+  "name": "STRING",
+  "multiplicity": "STRING",
+  "scope": "private | public",
+  "element": "Class"
+}
+```
+
+🚑 TODO
 
 ## Compartment DSL
 
