@@ -26,6 +26,10 @@ Each composition contains a class itself and specifies a multiplicity and scopin
 
 ## When to Use Composition
 
+ESI when used without composition as initially introduced and formalized in Kegel23 (cite not available yet) can only model flat association structures. Because each ESI is independent by definition, ``partOf`` relationships can not be modeled semantically. This also leads to the problem that while an ESI is always self-retaining, associated ESI may get lost and thus the overall expressiveness of the model declines.
+
+...
+
 ## How Compositions Behave
 
 ## Example Model
