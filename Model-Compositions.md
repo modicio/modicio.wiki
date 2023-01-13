@@ -28,8 +28,14 @@ Each composition contains a class itself and specifies a multiplicity and scopin
 
 ESI when used without composition as initially introduced and formalized in Kegel23 (cite not available yet) can only model flat association structures. Because each ESI is independent by definition, ``partOf`` relationships can not be modeled semantically. This also leads to the problem that while an ESI is always self-retaining, associated ESI may get lost and thus the overall expressiveness of the model declines.
 
-...
+Therefore, to correctly model semantic *partOf* relationships, modicio enables compositions since version **tba**.
+
+You should always use compositions, if a relationship that can not be separated without killing one of its members is modeled. For example, if a *Project* contains *Milestones*, this should be modeled as a composition, because if a *Project* instance is deleted, all its *Milestone* instances should be deleted as well. On the other side, it would make no sense for a *Milestone* to exist with out a *Project*.
+
+You should use normal associations, if both members of the relationship can be removed without having structural impact on the other. For example, if a *Project* has a responsible *Employee*, then no composition must be used, because a *Project* instance should continue to live if the *Employee* is removed (maybe another *Employee* takes over). On the other side, if a *Project* is removed, the *Employee* should just continue to exist.
 
 ## How Compositions Behave
+
+
 
 ## Example Model
