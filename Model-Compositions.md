@@ -114,5 +114,5 @@ The composite closure sets are important for specifying associations. The root c
 
 The example model shows a basic business scenario where the two top level (root) class elements are *Employee* and *Project*. *Project* contains the composite classes *ProjectMembership* and *Todo*. Let us start with the latter. A *Project* can have an arbitrary large number of *Todo* instances, accessible under the naming *TODOs*. The same goes for *ProjectMembership*. Instances of both classes can only exist inside *Project*.
 
-Also shown in the example, composite models enable nice design patterns such as the membership here. Each *ProjectMembership* is associated to exactly one *Employee* instance from the global scope. *Todo* on the other hand specifies responsible *ProjectMemberships*. In consequence, only *Employees" which are members of the *Project* can be responsible for a *Todo*.
+Also shown in the example, composite models enable nice design patterns such as the membership here. Each *ProjectMembership* is associated to exactly one *Employee* instance from the global scope. *Todo* on the other hand specifies responsible *ProjectMemberships*. In consequence, only *Employees* which are members of the *Project* can be responsible for a *Todo*.
 
