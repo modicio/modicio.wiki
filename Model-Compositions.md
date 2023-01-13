@@ -36,6 +36,10 @@ You should use normal associations, if both members of the relationship can be r
 
 ## How Compositions Behave
 
+Compositions form hierarchical structures. For example, a *Room* has *Windows*, and *Doors* and a *Window* has a *Frame* and a *Glass*. In consequence, each class model as a clear composition root, which is *Room* in this example. All *Window* and *Door* instances will therefore live inside the now structured composed ESI of a *Room*. *Glass* and *Frame* instances will live recursively in the *Window* and thus also inside *Room*. 
 
+All composite ESI inside the root ESI form the roots *Composite Closure Set*. This set can be imagined like applying ``flatMap``on the tree structure. At this point, the composite mechanism is not cleanly recursive. While the root has a closure set and all children know their root and thus also the composite closure set, the composite closure set for all children is the same, no matter how deep the recursion is. AN example will be provided in the next section.
+
+The composite closure sets are important for specifying associations. The root can specify associations to all other ESI and be associated by all other ESI (given that a valid association rule exists). Composite instances can only associate to other ESI in the global scope, if their scope is set to ``global`` (and that of all parents as well). If the scope is set to ``local``, the composite ESI can only associate to instances of the composite closure set (however no matter their positions in the composite tree). On the other side, composite ESI can never be target of association relations from the global scope. In summary, the may point outside, but are invisible from the outside of the root ESI. **Note that this behavior can only be checked at runtime**. The reason are parent relations. While a model may be defined as a child class, it may extend another class from another scope which is only resolved during instantiation. (Such cross extension relations m´should be avoided though and we consider to forbid them during further evaluation).
 
 ## Example Model
