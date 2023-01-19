@@ -16,7 +16,7 @@ As of right now, modicio can only be build from sources.
 
 ### Java Usage ☕ 
 
-Modicio is maintained in Scala and we recommend Scala as target language for modicio based applications. However, we integrated Java support directly in our main framework repository. 
+Modicio is maintained in Scala and we recommend Scala as target language for modicio based applications. However, with a few tweeks, the Scala framework can be used in Java applications directly.
 
 By this, you can use modicio in Java nearly the same way as you would in Scala. To point out hints and differences, take a look at the dedicated [Java Integration](https://github.com/modicio/modicio/wiki/Java-Integration) page.
 
