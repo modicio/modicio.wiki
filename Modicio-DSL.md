@@ -71,6 +71,7 @@ is a string of the format ``id:identity:target``
 is a string of the format ``id:relationName:target:multiplicity:slots``
 * where ``id`` is the technical unique rule identifier and is ID or empty
 * where ``relationName`` is ID
+* where ``target`` is the exact class name of the class to associate
 * where ``multiplicity`` contains an interval of the format ``Int | Int...Int | Int...* | *``
 * where ``slots`` contains a list of slot specifications of the format ``comparator:variant`` separated by "."
    * where ``comparator``is ``= | > | <``
