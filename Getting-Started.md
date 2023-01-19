@@ -1,4 +1,4 @@
-> 🚑 Outdated, update comes soon.
+> 🚑 **Deprecated - no longer part of modicio. Modicio can be used directly from Java, doc is coming.**
 
 ## General Notes
 
