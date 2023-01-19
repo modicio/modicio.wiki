@@ -1,4 +1,4 @@
-> 🚑 Outdated, update comes soon.
+> 🚑 Deprecated, explicit Java mappings are no longer supported. Instead, a guide how to use the pure scala framework from java will follow.
 
 ## Usage
 
