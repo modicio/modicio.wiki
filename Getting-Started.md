@@ -38,7 +38,7 @@ val typeFactory = new TypeFactory(definitionVerifier, modelVerifier)
 val instanceFactory = new InstanceFactory(definitionVerifier, modelVerifier)
 
 //Rules do now generate their own UUIDs:
-Rule.enableAutoID()
+Rule.enableAutoID() //enabled by default in recent versions
 
 //The registry instance represents the workspace of our runtime model.
 //Multiple registries can be used for parallel runtime models with different purposes.
