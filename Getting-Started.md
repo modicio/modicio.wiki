@@ -102,26 +102,25 @@ An extended example setup is performed in [RegistryProvider.scala](https://githu
 
 The usage of **ConcreteValues** and **Singleton-Instances** are documented on their separate respective wiki page.
 
-### Add Type-Fragment
+### Add (Class) ModelElements
 
-Adding a type i.e. a Fragment is done by using the TypeFactory and the
-newType() factory method. The returned Fragment must the be added to the registry and is
+Adding a type i.e. a class ModelElement is done by using the TypeFactory and the
+newType() factory method. The returned ModelElement represented by its TypeHandle must the be added to the registry and is
 persisted asynchronously.
 
 ```scala
 val typeName = "Todo"
 val isTemplate = false
-
-val newType = typeFactory.newType(typeName, Fragment.REFERENCE_IDENTITY, isTemplate)
-
-registry.setType(newType) map (_ => println("New fragment added"))
+         
+typeFactory.newType(typeName, ModelElement.REFERENCE_IDENTITY, isTemplate) flatMap (newType =>
+registry.setType(newType) map (_ => println("New class type added"))
 ```
 
-### Edit Type-Fragment
+### Edit (Class) ModelElements
 
 Editing a type with existing instances or editing a type without instances does not make a difference, because the types (Fragment-hierarchies) are owned by the instance and are transcendent in consequence. If a type is edited, always the reference identity of it is target for changes.
-If an instantiated type, which provides the same interface, is edited, an exception is thrown.
-Editing a type corresponds to editing a Fragment and can be divided in the operations: add attribute; remove attribute; add association; remove association; add extension; remove extension.
+If an instantiated type (part of an ESI), which provides the same interface, is edited, an exception is thrown.
+Editing a type corresponds to editing a ModelElement and can be divided in the operations: add attribute; remove attribute; add association; remove association; add parent relation; remove parent relation.
 
 Each operation can be performed by simple method calls using the framework.
 
@@ -136,18 +135,21 @@ val nonEmpty = true
 val newRule = AttributeRule.create(attributeName, datatype, nonEmpty)
 
 //Get the Fragment to edit from the registry
-registry.getType("Todo", Fragment.REFERENCE_IDENTITY) flatMap (typeOption =>
+registry.getType("Todo", ModelElement.REFERENCE_IDENTITY) flatMap (typeOption =>
 
   //Unfold the Fragment, not required if no special verification is applied
   typeOption.get.unfold() map (typeHandle => {
+
     //Actually add the new Rule
     typeHandle.applyRule(newRule)
-    typeHandle.commit //optional in SimpleRegistry mode
-    println("Rule added successfully")
+
+    typeHandle.commit map (_ => println("Rule added successfully")) //optional in SimpleRegistry mode
 }))
 ```
 
 #### Add AssociationRule
+
+> TODO: continue revision here 🚑 
 
 ```scala
 val linkName = "partOf"
