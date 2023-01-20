@@ -2,7 +2,7 @@
 
 > 📦 modicio is developed in Scala and used as a direct JAR dependecy by other projects. The future roadmap is to make modicio available as an SBT maven package. The compiled JAR is not explicetly tested with any Java environment, but usage may be possible.
 
-> 🚀 A further goal is to release modicio in parallel as a direct port in other languages such as Python and C#. **An experimental Java port is available!** If you are interested in creating such a port, feel free to contact the modicio team by creating an issue and we are going to provide support and repository access.
+> 🚀 Modicio provides all required support to be used in Java directly with the Scala language plugin. Check the modicio gradle starter project.
 
 
 
