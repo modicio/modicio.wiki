@@ -50,9 +50,20 @@ typeFactory.setRegistry(registry)
 instanceFactory.setRegistry(registry)
 ```
 
-After the above setup, the model and instance store are empty (At least if no persistence-enabled Registry extension is used). In some cases, an intial model should be loaded on system start to leverage the modelling workload at runtime. The code below shows how such an initial model is loaded from a file. Some examples for initial model definitions are provided in our [example collection](https://github.com/modicio/modicio/wiki/Example-Models).
+After the above setup, the model and instance store are empty (At least if no persistence-enabled Registry extension is used). In some cases, an intial model should be loaded on system start to leverage the modelling workload at runtime. The code below shows how such an initial model is loaded from a file. Some examples for initial model definitions are provided in our [example collection](https://github.com/modicio/modicio/wiki/Example-Models). Note that importing is an async operation. While you execute this function, no other model modifications must take place.
 
-Note that his is an async operation. While you execute this function, no other model modifications must take place.
+**In any case, each registry must contain a root element. If not present, no insert operations will be accepted. Therefore, after an empty registry was created, the root element must be inserted first as in the following code snippet. Imported models must not contain root elements as of right now.**
+
+```scala
+for {
+   root <- typeFactory.newType(ModelElement.ROOT_NAME, ModelElement.REFERENCE_IDENTITY, isTemplate = true, Some(TimeIdentity.create))
+   _ <- registry.setType(root)
+} yield {
+   //...
+}
+```
+
+In the full setup context:
 
 ```scala
 def applyInitialModel(/*any arguments*/): Future[Unit] = {
@@ -72,20 +83,16 @@ def applyInitialModel(/*any arguments*/): Future[Unit] = {
 
   //Complete the async setup. See further doc to assure the right execution order!
   for{
-    //... any other async setup operation (*1) 
-     _ <- transformator.extendModel(initialInput)
+    //... any other async setup operation
+    root <- typeFactory.newType(ModelElement.ROOT_NAME, ModelElement.REFERENCE_IDENTITY, isTemplate = true, Some(TimeIdentity.create))
+    _ <- registry.setType(root)
+    _ <- transformator.extendModel(initialInput)
   } yield Future.successful()
 }
 ```
 
-The last part of the code snippet is a for-comprehension, which basically executes a block of async operations in linear order. One operation is to extend the registry whith the provided input model. However, this becomes a bit difficult if BaseModels are used. The snipped below shows a BaseModel initialisation which could also be added in the for block. Here, it must be taken care that the order is correct. If the loaded model requires a certain BaseModel to exist, it must be loaded before. If for some reason (absolutely not recommended) a BaseModel is dependend on an initial dynamic model, the order must be changed.
-
-```scala
-//(*1) Add a BaseModel as part of the initial setup
-_ <- new NamedElement().setup(registry, definitionVerifier)
-```
-
-To understand the usage of BaseModels, please check the BaseModel class documentation in the ScalaDoc (referenced in the repository readme), the BaseModel wiki [here](https://github.com/modicio/modicio/wiki/BaseModel-Extensions) or check the [modicio-insights](https://github.com/modicio/modicio-insights) project. There, an extended setup is performed in [RegistryProvider.scala](https://github.com/modicio/modicio-insights/blob/main/app/env/RegistryProvider.scala).
+The last part of the code snippet is a for-comprehension, which basically executes a block of async operations in linear order.
+An extended example setup is performed in [RegistryProvider.scala](https://github.com/modicio/modicio-insights/blob/main/app/env/RegistryProvider.scala).
 
 ## Usecases by Example
 
