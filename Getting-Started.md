@@ -1,22 +1,22 @@
 ## General Notes
 
-> 📦 modicio is developed in Scala and used as a direct JAR dependecy by other projects. The future roadmap is to make modicio available as an SBT maven package. The compiled JAR is not explicetly tested with any Java environment, but usage may be possible.
+> 📦 modicio is developed in Scala and used as a direct JAR dependency by other projects. The future roadmap is to make modicio available as an SBT maven package. The compiled JAR is not explicitly tested with any Java environment, but usage may be possible.
 
-> 🚀 Modicio provides all required support to be used in Java directly with the Scala language plugin. Check the modicio gradle starter project.
+> 🚀 Modicio provides all required support to be used in Java directly with the Scala language plugin. Check the [modicio gradle starter project](https://github.com/modicio/gradle-starter).
 
 
 
 ## Using modicio in your Project
 
-As of right now, modicio can only be build from sources. 
+As of right now, modicio can only be build from sources or downloaded as JAR from the CI pipeline. 
 
 **Directly use the compiled dist package** by going to the CI log of the repository [here](https://github.com/modicio/modicio/actions). On this page, click on the top-most successful CI run. The ``dist`` package is provided as an artifact that can be downloaded as ZIP. The unpacked archive contains the current modicio build as a JAR that can be used directly. Alternatively, the compiled .class files are available as well.
 
-**Compile modicio yourself** by cloning this repository. You need SBT (Scala build system) and a recent JDK (we recommend OpenJDK 14+) installed and working on your system. In the toplevel directory where the build.sbt and README is located, execute ``sbt package``. Afterwards the build artifacts and the compiled JAR is located in the generated ``target/`` folder.
+**Compile modicio yourself** by cloning this repository. You need SBT (Scala build system) and a recent JDK (we recommend OpenJDK 14+) installed and working on your system. In the top level directory where the build.sbt and README is located, execute ``sbt package``. Afterwards the build artifacts and the compiled JAR is located in the generated ``target/`` folder.
 
 ### Java Usage ☕ 
 
-Modicio is maintained in Scala and we recommend Scala as target language for modicio based applications. However, with a few tweeks, the Scala framework can be used in Java applications directly.
+Modicio is maintained in Scala and we recommend Scala as target language for modicio based applications. However, with a few tweaks, the Scala framework can be used in Java applications directly.
 
 By this, you can use modicio in Java nearly the same way as you would in Scala. To point out hints and differences, take a look at the dedicated [Java Integration](https://github.com/modicio/modicio/wiki/Java-Integration) page.
 
@@ -76,7 +76,7 @@ def applyInitialModel(/*any arguments*/): Future[Any] = {
   println(fileContents)
   source.close()
 
-  //Parse and transform the inital input to a model representation
+  //Parse and transform the initial input to a model representation
   //The model contents are added to the registry workspace automatically and are available later on
   //The NativeInput can be used as long as the model file matches our DSL specification
   //Custom Transformator trait implementations are required otherwise
