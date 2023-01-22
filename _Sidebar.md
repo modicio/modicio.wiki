@@ -5,8 +5,6 @@
 3. [Modicio DSL](https://github.com/modicio/modicio/wiki/Modicio-DSL)
 4. [Example Models](https://github.com/modicio/modicio/wiki/Example-Models)
 
----
-
 **📖 Advanced Topics**
 
 1. [Java Integration](https://github.com/modicio/modicio/wiki/Java-Integration)
@@ -14,7 +12,6 @@
 3. [Compositions](https://github.com/modicio/modicio/wiki/Model-Compositions)
 4. [Singleton](https://github.com/modicio/modicio/wiki/Singleton-Instance)
 
----
 
 **💻 Development**
 
