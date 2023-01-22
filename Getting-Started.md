@@ -24,24 +24,26 @@ By this, you can use modicio in Java nearly the same way as you would in Scala. 
 
 **Most of the following functionality is documented as part of the [modicio package documentation](https://modicio.github.io/modicio-docs/)**
 
-Before modicio workflows can be used, certain objects need to be initialised and prepared. In this context, the ``Registry`` plays the most central role because it represents a modicio workspace. If ``SimpleMapRegistry`` is used (no true persistance) only one registry object must exist per workspace. It is recommended to store the setup state in a Singleton or static context to make it available during workflow execution.
+Before modicio workflows can be used, certain objects need to be initialized and prepared. In this context, the ``Registry`` plays the most central role because it represents a modicio workspace. If ``SimpleMapRegistry`` is used (non persistent storage) only one registry object must exist per workspace. It is recommended to store the setup state in a Singleton or static context to make it available during workflow execution.
+
+**In this tutorial, *Type*, *ModelElement* or *Class ModelElement* are used as synonyms.**
 
 ```scala
 //Here we use the default framework placeholder-verifiers which let everything pass
 val modelVerifier = new SimpleModelVerifier()
 val definitionVerifier = new SimpleDefinitionVerifier()
 
-//The TypeFactory which is later used to create new Fragments:
+//The TypeFactory which is later used to create new types:
 val typeFactory = new TypeFactory(definitionVerifier, modelVerifier)
 
-//The InstanceFactory to instantiate Fragment-hierarchies:
+//The InstanceFactory to instantiate types (creating ESI):
 val instanceFactory = new InstanceFactory(definitionVerifier, modelVerifier)
 
 //Rules do now generate their own UUIDs:
-Rule.enableAutoID() //enabled by default in recent versions
+Rule.enableAutoID() //enabled by default in recent modicio versions
 
-//The registry instance represents the workspace of our runtime model.
-//Multiple registries can be used for parallel runtime models with different purposes.
+//The registry instance represents the workspace of our runtime type model.
+//Multiple registries can be used for parallel runtime type models (views) with different purposes.
 //Here, we use the SimpleMapRegistry which simulates persistence but stores only until application shutdown:
 val registry = new SimpleMapRegistry(typeFactory, instanceFactory))
 
@@ -50,9 +52,9 @@ typeFactory.setRegistry(registry)
 instanceFactory.setRegistry(registry)
 ```
 
-After the above setup, the model and instance store are empty (At least if no persistence-enabled Registry extension is used). In some cases, an intial model should be loaded on system start to leverage the modelling workload at runtime. The code below shows how such an initial model is loaded from a file. Some examples for initial model definitions are provided in our [example collection](https://github.com/modicio/modicio/wiki/Example-Models). Note that importing is an async operation. While you execute this function, no other model modifications must take place.
+After the above setup, the model and instance store are empty (At least if no persistence-enabled registry extension is used). In some cases, an initial model should be loaded on system start to leverage the modelling workload at runtime. The code below shows how such an initial model is loaded from a file. Some examples for initial model definitions are provided in our [example collection](https://github.com/modicio/modicio/wiki/Example-Models). Note that importing is an async operation. While you execute this function, no other model modifications must take place.
 
-**In any case, each registry must contain a root element. If not present, no insert operations will be accepted. Therefore, after an empty registry was created, the root element must be inserted first as in the following code snippet. Imported models must not contain root elements as of right now.**
+**In any case, each registry must contain a ``root`` element. If not present, no insert operations will be accepted. Therefore, after an empty registry was created, the root element must be inserted first as in the following code snippet. Imported models must not contain root elements as of right now.**
 
 ```scala
 for {
@@ -66,7 +68,7 @@ for {
 In the full setup context:
 
 ```scala
-def applyInitialModel(/*any arguments*/): Future[Unit] = {
+def applyInitialModel(/*any arguments*/): Future[Any] = {
 
   //Load the initial model file and print its content to debug:
   val source = Source.fromFile("resources/model_file.json")
@@ -76,7 +78,7 @@ def applyInitialModel(/*any arguments*/): Future[Unit] = {
 
   //Parse and transform the inital input to a model representation
   //The model contents are added to the registry workspace automatically and are available later on
-  //The NativeInput... can be used as long as the model file matches our native_language specification
+  //The NativeInput can be used as long as the model file matches our DSL specification
   //Custom Transformator trait implementations are required otherwise
   val initialInput: NativeInput = NativeInputParser.parse(fileContents)
   val transformator: NativeInputTransformator = new NativeInputTransformator(registry, definitionVerifier, modelVerifier)
@@ -100,7 +102,7 @@ An extended example setup is performed in [RegistryProvider.scala](https://githu
 
 **Most of the following functionality is documented as part of the [modicio core package documentation](https://modicio.github.io/modicio-docs/)**.
 
-The usage of **ConcreteValues** and **Singleton-Instances** are documented on their separate respective wiki page.
+The usage of **ConcreteValues** and **Singleton-Instances** are documented on their separate respective wiki pages.
 
 ### Add (Class) ModelElements
 
@@ -110,7 +112,7 @@ persisted asynchronously.
 
 ```scala
 val typeName = "Todo"
-val isTemplate = false
+val isTemplate = false //template := abstract
          
 typeFactory.newType(typeName, ModelElement.REFERENCE_IDENTITY, isTemplate) flatMap (newType =>
 registry.setType(newType) map (_ => println("New class type added"))
@@ -134,10 +136,10 @@ val nonEmpty = true
 //Here, we use not the constructor but a creator method instead:
 val newRule = AttributeRule.create(attributeName, datatype, nonEmpty)
 
-//Get the Fragment to edit from the registry
+//Get the type to edit from the registry
 registry.getType("Todo", ModelElement.REFERENCE_IDENTITY) flatMap (typeOption =>
 
-  //Unfold the Fragment, not required if no special verification is applied
+  //Unfold the type, not required if no special verification is applied
   typeOption.get.unfold() map (typeHandle => {
 
     //Actually add the new Rule
@@ -149,58 +151,53 @@ registry.getType("Todo", ModelElement.REFERENCE_IDENTITY) flatMap (typeOption =>
 
 #### Add AssociationRule
 
-> TODO: continue revision here 🚑 
-
 ```scala
 val linkName = "partOf"
 val targetName = "Project"
 val multiplicity = "*"
 
-//Here, we use not the constructor but a creator method instead:
+//Here, we not use the constructor but a creator method instead:
 val newRule = AssociationRule.create(linkName, targetName, multiplicity)
 
-//Get the Fragment to edit from the registry
-registry.getType("Todo", Fragment.REFERENCE_IDENTITY) flatMap (typeOption =>
+//Get the type to edit from the registry
+registry.getType("Todo", ModelElement.REFERENCE_IDENTITY) flatMap (typeOption =>
 
-  //Unfold the Fragment, not required if no special verification is applied
+  //Unfold the type, not required if no special verification is applied
   typeOption.get.unfold() map (typeHandle => {
     typeHandle.applyRule(newRule)
-    typeHandle.commit //optional in SimpleRegistry mode
-    println("Rule added successfully")
+    typeHandle.commit map (_ => println("Rule added successfully")) //optional in SimpleRegistry mode
 }))
 ```
-#### Add ExtensionRule
+#### Add ParentRelationRule
 
 ```scala
 val parentName = "Collectible"
 
-//Here, we use not the constructor but a creator method instead:
-val newRule = ExtensionRule.create(parentName, Fragment.REFERENCE_IDENTITY)
+//Here, we not use the constructor but a creator method instead:
+val newRule = ParentRelationRule.create(parentName, ModelElement.REFERENCE_IDENTITY)
 
-//Get the Fragment to edit from the registry
-registry.getType("Todo", Fragment.REFERENCE_IDENTITY) flatMap (typeOption =>
+//Get the type to edit from the registry
+registry.getType("Todo", ModelElement.REFERENCE_IDENTITY) flatMap (typeOption =>
 
-  //Unfold the Fragment, not required if no special verification is applied
+  //Unfold the type, not required if no special verification is applied
   typeOption.get.unfold() map (typeHandle => {
     typeHandle.applyRule(newRule)
-    typeHandle.commit //optional in SimpleRegistry mode
-    println("Rule added successfully")
+    typeHandle.commit map (_ => println("Rule added successfully")) //optional in SimpleRegistry mode
 }))
 ```
 
-#### Remove Attribute/Association/ExtensionRule/ConcreteValue
+#### Remove *Rule
 
 ```scala
 val ruleId = someRule.id
 
-//Get the Fragment to edit from the registry
-registry.getType("Todo", Fragment.REFERENCE_IDENTITY) flatMap (typeOption => {
+//Get the type to edit from the registry
+registry.getType("Todo", ModelElement.REFERENCE_IDENTITY) flatMap (typeOption => {
 
-  //Unfold the Fragment, not required if no special verification is applied
+  //Unfold the type, not required if no special verification is applied
   typeOption.get.unfold() map (typeHandle => {
     typeHandle.removeRule(ruleId)
-    typeHandle.commit //optional in SimpleRegistry mode
-    println("Rule removed successfully")
+    typeHandle.commit map (_ => println("Rule removed successfully")) //optional in SimpleRegistry mode
   })
 })
 ```
@@ -209,21 +206,22 @@ registry.getType("Todo", Fragment.REFERENCE_IDENTITY) flatMap (typeOption => {
 
 #### Add Instance
 
-Note that Instance operations also are mostly async. For example the newInstance can only be used after the async newInstance() call is finalised.
+Note that Instance operations also are mostly async. For example the new Instance can only be used after the async newInstance() call has completed.
 
 ```scala
-//Specify the Fragment-Name of the new Instance
+//Specify the type name of the new Instance
 //The whole type-hierarchy will be instantiated
-//The Fragment must hold isTemplate=false
+//The ModelElement must hold isTemplate = false
 val ofType = "Todo"
 
+//newInstance automatically adds the instance elements to the registry
 instanceFactory.newInstance(ofType) map (instance => 
   println("Instance created successfully))
 ```
 
 #### Get Instances
 
-As of right now, you can only access an Instance by its id as shown in the other examples or get all Instances of a certain Fragment via its name:
+As of right now, you can only access an Instance by its id as shown in the other examples or get all Instances of a certain type via its name:
 
 ```scala
 val typeName = "Todo"
@@ -251,8 +249,7 @@ val newValue = "Thesis"
 registry.get(instanceId) flatMap (instanceOption =>
   instanceOption.get.unfold() map (deepInstance => {
     deepInstance.assignDeepValue(attributeName, newValue)
-    deepInstance.commit
-    println("Attribute value updated")
+    deepInstance.commit map (_ => println("Data updated successfully")) //optional in SimpleRegistry mode
 }))
 ```
 
@@ -277,8 +274,7 @@ val relation = "SomeAssociationName"
   } yield (aInstance, bInstance)).map(res => {
     val (aInstance, bInstance) = res
     aInstance.associate(bInstance, associateAsType, relation)
-    aInstance.commit
-    println("Association added")
+    aInstance.commit map (_ => println("Data updated successfully")) //optional in SimpleRegistry mode
   })
 })
 ```
@@ -290,8 +286,7 @@ val associateAsType = "SomePolymorphTypeOfB"
 val relation = "SomeAssociationName"
 
 aInstance.associate(bInstance, associateAsType, relation)
-aInstance.commit
-println("Association added")
+aInstance.commit map (_ => println("Data updated successfully")) //optional in SimpleRegistry mode
 ```
 
 ##### Delete Association
@@ -302,6 +297,5 @@ Here, we again expect the instance to be known and unfolded.
 //associationId is fetched from aInstance beforehand
 
 aInstance.removeAssociation(associationId)
-aInstance.commit
-println("Association removed")
+aInstance.commit map (_ => println("Data updated successfully")) //optional in SimpleRegistry mode
 ```
