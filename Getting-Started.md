@@ -168,6 +168,24 @@ registry.getType("Todo", ModelElement.REFERENCE_IDENTITY) flatMap (typeOption =>
     typeHandle.commit map (_ => println("Rule added successfully")) //optional in SimpleRegistry mode
 }))
 ```
+
+#### Slots
+
+Just adding an AssociationRule does not enable associations without adding at least one valid Slot.
+You can find the detailed documentation of Slots in the [modicio DSL doc](https://github.com/modicio/modicio/wiki/Modicio-DSL).
+
+In simple terms, each model element has a variant identifier which has a timestamp. This is either the time of model creation or the time a client has called the ``registry.incrementVariant()`` method. The Registry as well as the TypeHandle class provide methods to get their TimeIdentity with all relevant timestamps. Just check the ScalaDoc page linked at the beginning of this page.
+
+A Slot now enables an association with targets of a certain variant or interval of variants given by their timestamps.
+The following code snipped creates a slot that allows association with every variant, a wildcard so to say:
+
+```scala
+typeHandle.applySlot(associationRuleId, ">0")
+typeHandle.commit map (_ => println("Slot added successfully"))
+```
+
+An AssociationRule can have any number of slots and an association will be allowed, if there is a slot that holds true for the given variant.
+
 #### Add ParentRelationRule
 
 ```scala
