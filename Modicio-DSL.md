@@ -163,7 +163,7 @@ Note that the composite mechanism is recursive. However, each additional composi
   "name": "STRING",
   "multiplicity": "STRING",
   "scope": "local | global",
-  "element": "class name"
+  "model": "class name"
 }
 ```
 
@@ -171,7 +171,7 @@ Note that the composite mechanism is recursive. However, each additional composi
 * ``multiplicity`` is a constraint defining how much elements of the child model can exist inside the parent model. Note that a multiplicity not containing the 0 case will lead to a weak validation error because no child will be initially created.
 * ``scope`` is either ``local``or ``global``and specifies if the child is able to define outgoing associations not controlled by the root class. This is NOT validated at modelling time because of outer inheritance (see [Model Compositions](https://github.com/modicio/modicio/wiki/Model-Compositions) but at execution time. In short, "local" works as a barrier forbidding associations which do not target parts of the same ESI. 
 
-* ``element`` specifies the child model class.
+* ``model`` specifies the child model class.
 
 ## Compartment DSL
 
