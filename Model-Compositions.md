@@ -7,7 +7,9 @@ Model compositions, or class compositions, to be more exact, are defined in the 
 
 
 Compositions are optional parts of the model. They specify composite associations which are direct members of the class.
-Each composition contains a class itself and specifies a multiplicity and scoping mechanism as explained in the following. Note that the composite mechanism is recursive. However, each additional composition depth introduces (presumably) linear load on most instance operations working on a composite model. Therefore, we recommend two composition layers at most, which is suitable for most modelling patterns.
+Compositions are sepcified by composite classes and composition roles. A composite class is a ``Class`` which can only be used in the composition scope, i.e., it is a private class. The ``CompositionRole`` defines a usage of such a private class, just like an association.
+
+Note that the composite mechanism is recursive. However, each additional composition depth introduces (presumably) linear load on most instance operations working on a composite model. Therefore, we recommend two composition layers at most, which is suitable for most modelling patterns.
 
 ```json
 "compositions": {
