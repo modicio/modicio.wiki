@@ -46,9 +46,10 @@ A model element of class type is defined by the following schema:
   "values": [
     "Concrete Value Rule"
   ],
-  "compositions": [
-    "Composition"
-  ],
+  "compositions": {
+    "children": ["Class"],
+    "roles": ["CompositionRole"]
+  },
   "plugins": [
     "Plugin"
   ]
@@ -149,24 +150,28 @@ Example:
 > ⚡ Compositions are not yet supported by modicio 0.1.2 but are introduced as part of the planned *stable metamodel* release.
 
 Compositions are optional parts of the model. They specify composite associations which are direct members of the class.
-Each composition contains a class itself and specifies a multiplicity and scoping mechanism as explained in the following. Note that the composite mechanism is recursive. However, each additional composition depth introduces (presumably) linear load on most instance operations working on a composite model. Therefore, we recommend two composition layers at most, which is suitable for most modelling patterns.
+Compositions are sepcified by composite classes and composition roles. A composite class is a ``Class`` which can only be used in the composition scope, i.e., it is a private class. The ``CompositionRole`` defines a usage of such a private class, just like an association.
+
+Note that the composite mechanism is recursive. However, each additional composition depth introduces (presumably) quadratic load on most instance operations working on a composite model. Therefore, we recommend two composition layers at most, which is suitable for most modelling patterns.
 
 **Example on working with compositions are provided and explained on the [Model Compositions](https://github.com/modicio/modicio/wiki/Model-Compositions) page.**
+
+**CompositionRole:**
 
 ```json
 {
   "name": "STRING",
   "multiplicity": "STRING",
   "scope": "local | global",
-  "element": "Class"
+  "element": "class name"
 }
 ```
 
 * ``name`` identifies the composition. Here, the name can be seen as the unique name of the collection containing the instances of the child model.
 * ``multiplicity`` is a constraint defining how much elements of the child model can exist inside the parent model. Note that a multiplicity not containing the 0 case will lead to a weak validation error because no child will be initially created.
-* ``scope`` is either ``local``or ``global``and specifies if the child is able to define outgoing associations not controlled by the root class. This is NOT validated at modelling time because of outer inheritance (see [Model Compositions](https://github.com/modicio/modicio/wiki/Model-Compositions) but at runtime. In short, "local" works as a barrier forbidding associations which do not target parts of the same ESI. 
+* ``scope`` is either ``local``or ``global``and specifies if the child is able to define outgoing associations not controlled by the root class. This is NOT validated at modelling time because of outer inheritance (see [Model Compositions](https://github.com/modicio/modicio/wiki/Model-Compositions) but at execution time. In short, "local" works as a barrier forbidding associations which do not target parts of the same ESI. 
 
-* ``element`` specifies the child model and is itself a full ``Class`` model.
+* ``element`` specifies the child model class.
 
 ## Compartment DSL
 
@@ -262,3 +267,7 @@ An instance tuple is an array with **fixed ordering** of the following structure
 * where ``instanceId`` is the instanceId of the container instance
 * where ``targetInstanceId`` is the ``instanceId`` of the root element of the target ESI
 * where ``isFinal`` specifies if this is a mutable of final association value
+
+##### Concrete Composite Object 
+
+> 🚑 TODO
