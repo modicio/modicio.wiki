@@ -20,20 +20,13 @@ Note that the composite mechanism is recursive. However, each additional composi
 
 **CompositionRole:**
 
-```json
-{
-  "name": "STRING",
-  "multiplicity": "STRING",
-  "scope": "local | global",
-  "model": "class name"
-}
-```
+``id:scope:name:multiplicity:identity:model``
 
 * ``name`` identifies the composition. Here, the name can be seen as the unique name of the collection containing the instances of the child model.
 * ``multiplicity`` is a constraint defining how much elements of the child model can exist inside the parent model. Note that a multiplicity not containing the 0 case will lead to a weak validation error because no child will be initially created.
-* ``scope`` is either ``local``or ``global``and specifies if the child is able to define outgoing associations not controlled by the root class. This is NOT validated at modelling time because of outer inheritance but at runtime. In short, "local" works as a barrier forbidding associations which do not target parts of the same ESI. 
-
-* ``model`` specifies the child model class name.
+* ``scope`` is either ``local``or ``global``and specifies if the child is able to define outgoing associations not controlled by the root class. This is NOT validated at modelling time because of outer inheritance but at instantiation. In short, "local" works as a barrier forbidding associations which do not target parts of the same ESI. 
+* ``identity``specifies the identity of the child model. This should be default be the identity of the parent (# in reference case).
+* ``model`` specifies the child model class name (without identity).
 
 ## When to Use Composition
 
@@ -109,18 +102,8 @@ The composite closure sets are important for specifying associations. The root c
                  }
               ],
               "roles": [
-                 {
-                   "name": "TODOs",
-                   "multiplicity": "*",
-                   "scope": "global",
-                   "model": "#:Project.Todo"
-                 },
-                 {
-                   "name": "Members",
-                   "multiplicity": "*",
-                   "scope": "global",
-                   "model": "#:Project:ProjectMembership",
-                 }
+                 ":global:TODOs:*:#:Project.Todo",
+                 ":global:Members:*:#:Project.ProjectMembership"
                ]
             ]
         }
