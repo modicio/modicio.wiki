@@ -192,7 +192,8 @@ An instance tuple is an array with **fixed ordering** of the following structure
   },
   ["Concrete Parent Relation"],
   ["Concrete Attribute"],
-  ["Concrete Association"]
+  ["Concrete Association"],
+  ["Composite Instance"]
 ]
 ```
 
