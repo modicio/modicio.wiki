@@ -252,6 +252,6 @@ An instance tuple is an array with **fixed ordering** of the following structure
 * where ``targetInstanceId`` is the ``instanceId`` of the root element of the target ESI
 * where ``isFinal`` specifies if this is a mutable of final association value
 
-##### Concrete Composite Object 
+##### Composite Instance
 
-> 🚑 TODO
+Is a set of **Instance Tuple** objects.
