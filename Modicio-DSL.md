@@ -154,24 +154,7 @@ Compositions are sepcified by composite classes and composition roles. A composi
 
 Note that the composite mechanism is recursive. However, each additional composition depth introduces (presumably) quadratic load on most instance operations working on a composite model. Therefore, we recommend two composition layers at most, which is suitable for most modelling patterns.
 
-**Example on working with compositions are provided and explained on the [Model Compositions](https://github.com/modicio/modicio/wiki/Model-Compositions) page.**
-
-**CompositionRole:**
-
-```json
-{
-  "name": "STRING",
-  "multiplicity": "STRING",
-  "scope": "local | global",
-  "model": "class name"
-}
-```
-
-* ``name`` identifies the composition. Here, the name can be seen as the unique name of the collection containing the instances of the child model.
-* ``multiplicity`` is a constraint defining how much elements of the child model can exist inside the parent model. Note that a multiplicity not containing the 0 case will lead to a weak validation error because no child will be initially created.
-* ``scope`` is either ``local``or ``global``and specifies if the child is able to define outgoing associations not controlled by the root class. This is NOT validated at modelling time because of outer inheritance (see [Model Compositions](https://github.com/modicio/modicio/wiki/Model-Compositions) but at execution time. In short, "local" works as a barrier forbidding associations which do not target parts of the same ESI. 
-
-* ``model`` specifies the child model class.
+**The composition documentation is provided on the [Model Compositions](https://github.com/modicio/modicio/wiki/Model-Compositions) page.**
 
 ## Compartment DSL
 
