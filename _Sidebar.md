@@ -21,4 +21,4 @@
 **💻 Development**
 
 1. [Open Issues](https://github.com/modicio/modicio/wiki/Open-Issues)
-2. [Test Setup](https://github.com/modicio/modicio/wiki/Test-Status)
+2. [Test Setup](https://github.com/modicio/modicio/wiki/Test-Setup)
