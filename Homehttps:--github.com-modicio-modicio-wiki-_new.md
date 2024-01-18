@@ -1,4 +1,4 @@
-🚑 **This WIKI targets the latest Scala release [this commit](https://github.com/modicio/modicio/tree/f3830a20ab10dca00aa847e62274e225eb571a1e). This release is deprecated as we port from a Scala project to a Kotlin microservice. An updated WIKI is coming soon.**
+🚑 **This WIKI targets the latest modicio release implemented with Scala in [this commit](https://github.com/modicio/modicio/tree/f3830a20ab10dca00aa847e62274e225eb571a1e). The release is deprecated as we port from a Scala framework to a Kotlin microservice. An updated WIKI is coming soon.**
 
 ---
 
